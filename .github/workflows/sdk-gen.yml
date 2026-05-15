@@ -1,0 +1,69 @@
+name: SDK Stub Generation
+
+on:
+  workflow_dispatch:
+    inputs:
+      header_dump_artifact:
+        description: "Artifact name containing the UHT CXXHeaderDump zip"
+        required: true
+        default: "sn2-cxxheaderdump"
+  push:
+    paths:
+      - "Mariana/**"          # Retrigger when the header tool changes
+
+jobs:
+  generate-stubs:
+    name: Generate SN2 SDK stubs
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.x"
+
+      - name: Restore Mariana.Tools
+        run: dotnet restore Mariana/Mariana.csproj
+
+      - name: Build Mariana.Tools
+        run: dotnet build Mariana/Mariana.csproj -c Release --no-restore
+
+      # In a real workflow the header dump is uploaded from the game machine
+      # and downloaded here as an artifact.  Adjust the step as needed.
+      - name: Download header dump artifact
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ github.event.inputs.header_dump_artifact }}
+          path: header_dump/
+
+      - name: Unzip header dump
+        if: github.event_name == 'workflow_dispatch'
+        run: Expand-Archive -Path header_dump/*.zip -DestinationPath header_dump/extracted/ -Force
+        shell: pwsh
+
+      - name: Run Mariana.Tools
+        run: |
+          dotnet run --project Mariana/Mariana.csproj --no-build -c Release -- `
+            "header_dump/extracted" `
+            "Subnautica2/Binaries/Win64/Mods/Mariana/Scripts/generated"
+        shell: pwsh
+
+      - name: Commit generated stubs
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Subnautica2/Binaries/Win64/Mods/Mariana/Scripts/generated/
+          git diff --cached --quiet || git commit -m "chore: regenerate SN2 SDK stubs [skip ci]"
+          git push
+        shell: bash
+
+      - name: Upload generated stubs as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mariana-sdk-stubs
+          path: Subnautica2/Binaries/Win64/Mods/Mariana/Scripts/generated/
+          retention-days: 30

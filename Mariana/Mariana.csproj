@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Mariana.Tools: UE4SS SDK / UHT header processor for Subnautica 2 (UE5).
+
+    Reads headers produced by the UE4SS in-game command
+    GenerateUHTCompatibleHeaders() and emits:
+      SN2Functions.lua  - every UFunction path as a Lua constant
+      SN2Classes.lua    - every UClass short name
+      SN2HookStubs.cpp  - RegisterHook() stubs for MarianaCPP
+
+    Usage: dotnet run - -project Mariana/Mariana.csproj - - path/to/CXXHeaderDump [outputDir]
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <AssemblyName>Mariana.Tools</AssemblyName>
+    <RootNamespace>Mariana.Tools</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>SubnauticaModding</Authors>
+    <Description>Mariana — UE4SS SDK header processor for Subnautica 2 (UE5).</Description>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/SubnauticaModding/Mariana</PackageProjectUrl>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- ── Dependencies ──────────────────────────────────────────────────── -->
+  <ItemGroup>
+    <!-- Newtonsoft.Json — parse UE4SS JSON manifests if present -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.*" />
+  </ItemGroup>
+
+  <!-- ── Game managed DLL references (resolved at build time from GameDir) ── -->
+  <!-- These are NOT redistributed; contributors copy their own game assemblies. -->
+  <ItemGroup Condition="Exists('$(GameDir)')">
+    <Reference Include="UnityEngine">
+      <HintPath>$(GameDir)UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameDir)UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameDir)UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputSystem">
+      <HintPath>$(GameDir)UnityEngine.InputSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Assembly-CSharp is the main game code assembly for SN2.
+         Replace with the actual filename once SN2 ships. -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameDir)Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

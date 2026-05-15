@@ -1,0 +1,69 @@
+# ─── Build output ─────────────────────────────────────────────
+bin/
+obj/
+out/
+build/
+*.user
+*.suo
+*.cache
+*.lscache
+.vs/
+
+# ─── Tool / IDE ───────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+
+# ─── Lua ──────────────────────────────────────────────────────
+*.luac
+
+# ─── UE4SS generated output ───────────────────────────────────
+UE4SS_Output/
+UHTHeaderDump/
+*.dmp
+UE4SS.log
+*.exe
+
+# ─── Generated SDK stubs (regenerated from UHT dump) ──────────
+Subnautica2/Binaries/Win64/Mods/Mariana/Scripts/generated/SN2*.lua
+Subnautica2/Binaries/Win64/Mods/Mariana/Scripts/generated/SN2*.cpp
+
+# ─── Game files: this repo lives next to a Subnautica2 install.
+#     Commit ONLY our mod code; ignore everything else under Subnautica2/.
+/Subnautica2/*
+!/Subnautica2/Binaries/
+/Subnautica2/Binaries/*
+!/Subnautica2/Binaries/Win64/
+/Subnautica2/Binaries/Win64/*
+!/Subnautica2/Binaries/Win64/Mods/
+/Subnautica2/Binaries/Win64/Mods/*
+!/Subnautica2/Binaries/Win64/Mods/Mariana/
+!/Subnautica2/Binaries/Win64/Mods/ExampleMarianaItem/
+
+# Engine, top-level game stuff
+Engine/
+CompatibleBuildNumber
+Manifest_*.txt
+version.json
+version.txt
+GameDir.targets
+
+# Native binaries that should never be in version control
+*.dll
+*.pdb
+*.bank
+*.pak
+*.utoc
+*.ucas
+
+# ─── User secrets ─────────────────────────────────────────────
+*.local.json
+secrets.*
+
+# ─── Doc-site build output (if you regenerate HTML) ───────────
+doc/
+docs/_site/

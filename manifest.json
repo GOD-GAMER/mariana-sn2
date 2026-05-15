@@ -1,0 +1,11 @@
+{
+    "name": "Mariana",
+    "version_number": "1.1.0",
+    "website_url": "https://github.com/your-org/mariana",
+    "description": "Mariana — a comprehensive Lua + C++ modding API for Subnautica 2. Provides item, crafting, creature, biome, audio, options, and save-data APIs built on UE4SS v3.",
+    "dependencies": [
+        "bbepis-BepInExPack-5.4.2100",
+        "Thunderstore-unreal_shimloader-0.3.1",
+        "Oestridae-UE4SS-3.0.1"
+    ]
+}

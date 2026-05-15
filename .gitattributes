@@ -1,0 +1,23 @@
+# Default: normalise text on commit, keep platform line endings on checkout
+* text=auto
+
+# Lua, scripts, docs: LF
+*.lua  text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+
+# Windows PowerShell: CRLF (PowerShell ISE is fussy)
+*.ps1  text eol=crlf
+*.psm1 text eol=crlf
+
+# Binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.dll  binary
+*.bank binary
+*.pak  binary
+*.dmp  binary

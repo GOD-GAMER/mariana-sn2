@@ -1,0 +1,15 @@
+# GameDir.targets.example
+# ─────────────────────────────────────────────────────────────────────────────
+# Copy this file to GameDir.targets (git-ignored) and set GameDir to the
+# absolute path of your Subnautica 2 managed assemblies folder.
+#
+# Example (Windows Steam):
+#   <GameDir>C:\Program Files (x86)\Steam\steamapps\common\Subnautica2\Subnautica2_Data\Managed\</GameDir>
+#
+# The trailing backslash is required.
+# ─────────────────────────────────────────────────────────────────────────────
+<Project>
+  <PropertyGroup>
+    <GameDir>REPLACE_WITH_YOUR_SN2_MANAGED_PATH\</GameDir>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.22)
+project(MarianaModCollection)
+
+# ---------------------------------------------------------------
+#  How to use this file
+#  ---------------------------------------------------------------
+#  1. Clone RE-UE4SS alongside this folder:
+#       git clone --recurse-submodules https://github.com/UE4SS-RE/RE-UE4SS RE-UE4SS
+#
+#  2. Configure & build with Ninja (fastest) or MSVC:
+#       cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Game__Shipping__Win64
+#       cmake --build build
+#
+#     Or Visual Studio 2022:
+#       cmake -B build -G "Visual Studio 17 2022"
+#       (Open build/MarianaModCollection.sln, switch to Game__Shipping__Win64)
+#
+#  3. Output DLL lands in:
+#       build/<config>/bin/MarianaCPP.dll
+#
+#  4. Copy MarianaCPP.dll to:
+#       <SN2>\Subnautica2\Binaries\Win64\Mods\MarianaCPP\dlls\MarianaCPP.dll
+#     and ensure MarianaCPP is listed in mods.txt.
+# ---------------------------------------------------------------
+
+add_subdirectory(RE-UE4SS)
+add_subdirectory(MarianaCPP)
