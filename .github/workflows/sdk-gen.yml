@@ -10,6 +10,10 @@ on:
   push:
     paths:
       - "Mariana/**"          # Retrigger when the header tool changes
+    paths-ignore:
+      - "app/**"
+      - "docs/**"
+      - "registry/**"
 
 jobs:
   generate-stubs:

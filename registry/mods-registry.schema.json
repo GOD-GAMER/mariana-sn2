@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/god-gamer/mariana-sn2/registry/mods-registry.schema.json",
+  "title": "Mariana curated mods registry",
+  "type": "object",
+  "required": ["version", "updated", "categories", "mods"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "integer", "const": 1 },
+    "updated": { "type": "string", "format": "date" },
+    "channels": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id":    { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "mods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "name", "author", "category", "description",
+          "thunderstore", "mariana_min_version", "added"
+        ],
+        "properties": {
+          "id":          { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+          "name":        { "type": "string", "minLength": 1 },
+          "author":      { "type": "string", "minLength": 1 },
+          "category":    { "type": "string" },
+          "channel":     { "type": "string", "default": "stable" },
+          "tags":        { "type": "array", "items": { "type": "string" } },
+          "description": { "type": "string", "minLength": 1, "maxLength": 280 },
+          "long_description_md": { "type": ["string", "null"] },
+          "thunderstore": {
+            "type": "object",
+            "required": ["namespace", "package", "url"],
+            "properties": {
+              "namespace": { "type": "string", "pattern": "^[A-Za-z0-9_]+$" },
+              "package":   { "type": "string", "pattern": "^[A-Za-z0-9_]+$" },
+              "url":       { "type": "string", "format": "uri" }
+            }
+          },
+          "icon_url":     { "type": ["string", "null"], "format": "uri" },
+          "screenshots":  { "type": "array", "items": { "type": "string", "format": "uri" } },
+          "version_pinned": { "type": ["string", "null"] },
+          "mariana_min_version": { "type": "string" },
+          "sn2_min_build": { "type": ["integer", "null"] },
+          "dependencies": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[A-Za-z0-9_]+-[A-Za-z0-9_]+-[0-9]+\\.[0-9]+\\.[0-9]+$" }
+          },
+          "recommended": { "type": "boolean", "default": false },
+          "added":       { "type": "string", "format": "date" }
+        }
+      }
+    }
+  }
+}

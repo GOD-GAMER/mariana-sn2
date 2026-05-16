@@ -1,0 +1,9 @@
+{
+  "name": "{{NAME}}",
+  "version_number": "0.1.0",
+  "website_url": "",
+  "description": "Demonstrates building an in-game options panel with Mariana.Options.",
+  "dependencies": [
+    "MarianaTeam-Mariana-1.1.0"
+  ]
+}

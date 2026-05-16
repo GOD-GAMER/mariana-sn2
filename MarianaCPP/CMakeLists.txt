@@ -14,6 +14,7 @@ set(TARGET MarianaCPP)
 
 add_library(${TARGET} SHARED
     src/dllmain.cpp
+    src/ModScanner.cpp
     src/hooks/PlayerHooks.cpp
     src/hooks/ItemHooks.cpp
     src/hooks/SaveHooks.cpp

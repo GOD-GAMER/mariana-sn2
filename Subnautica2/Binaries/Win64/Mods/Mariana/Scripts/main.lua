@@ -48,6 +48,8 @@ local Sound    = require_local("api/sound")
 local Creature = require_local("api/creature")
 local Options  = require_local("api/options")
 local SaveData = require_local("api/savedata")
+-- Phase 5 — mod manager
+local ModManager = require_local("api/modmanager")
 
 -- ---- Expose the global Mariana table ----
 ---@class MarianaAPI
@@ -71,6 +73,7 @@ Mariana = {
     Creature = Creature,
     Options  = Options,
     SaveData = SaveData,
+    ModManager = ModManager,
 }
 
 Core.Log("[Mariana] v" .. Mariana.Version .. " initialised for " .. Mariana.GameName)
@@ -88,6 +91,7 @@ RegisterInitGameStatePostHook(function(GameMode)
     Sound._flushPendingInjects()
     Creature._flushPendingInjects()
     Options._flushPendingInjects()
+    ModManager._flushPendingInjects()
 end)
 
 -- Fired before/after every map load.

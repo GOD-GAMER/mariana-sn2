@@ -61,3 +61,17 @@ All five modules are wired into `main.lua` (global `Mariana.*`) and their
 - [x] Automated Lua unit tests (`tests/run_tests.lua` — run with `lua tests/run_tests.lua`)
 - [x] LDoc configuration (`ldoc.ld` — run with `ldoc -c ldoc.ld .`)
 - [ ] API documentation site — deploy `docs/` to GitHub Pages after first LDoc run
+
+## Phase 6 — Mod manager (in progress)
+
+- [x] In-game subsystem (`api/modmanager.lua`) with console commands and
+      Options panel
+- [x] Native helper `MarianaCPP_ListMods()` for `Mods/` enumeration
+- [x] Electron + React desktop app (`app/`) — Discover / Browse / Installed /
+      Updates / Scaffold / Settings
+- [x] Curated registry (`registry/mods-registry.json`) + Zod schema
+- [x] `mariana new-mod` scaffolding CLI with three templates
+- [x] CI: app build + registry validation
+- [ ] Seed the curated registry with 5–10 vetted SN2 mods
+- [ ] First Windows installer release on GitHub Releases
+- [ ] Optional: code-sign the installer (EV cert)

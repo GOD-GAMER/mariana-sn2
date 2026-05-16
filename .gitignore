@@ -67,3 +67,12 @@ secrets.*
 # ─── Doc-site build output (if you regenerate HTML) ───────────
 doc/
 docs/_site/
+
+# ─── Mod manager Electron app ─────────────────────────────────
+app/node_modules/
+app/dist/
+app/dist-electron/
+app/release/
+app/.vite/
+app/cli/dist/
+

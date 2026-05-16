@@ -18,6 +18,7 @@
 void RegisterPlayerHooks();
 void RegisterItemHooks();
 void RegisterSaveHooks();
+void RegisterModScanner();
 
 // ============================================================
 //  MarianaCPP mod class
@@ -47,6 +48,7 @@ public:
         RegisterPlayerHooks();
         RegisterItemHooks();
         RegisterSaveHooks();
+        RegisterModScanner();
 
         Mariana::Log(L"all hooks registered");
     }
