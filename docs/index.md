@@ -12,6 +12,9 @@ straight to a topic from the list below.
 2. [Getting started](getting-started.md) — five-minute orientation.
 3. [Write your first mod](guides/first-mod.md) — copy-paste-and-run tutorial.
 
+> **Tip:** the [Mariana Mod Manager](mod-manager/index.md) is the easiest way
+> to install Mariana plus a curated set of mods in one click.
+
 ---
 
 ## Reference
@@ -29,6 +32,17 @@ straight to a topic from the list below.
 - [Debugging mods with UE4SS](guides/debugging.md)
 - [Cross-mod communication](guides/cross-mod.md)
 - [Publishing to Thunderstore / Nexus](guides/publishing.md)
+- [Scaffolding CLI (`mariana new-mod`)](guides/scaffolding-cli.md)
+
+---
+
+## Mod manager
+
+- [Overview](mod-manager/index.md) — desktop app + in-game panel.
+- [Installing the desktop app](mod-manager/install.md)
+- [Browsing and installing mods](mod-manager/browse-and-install-mods.md)
+- [In-game mod manager (console + Options panel)](mod-manager/in-game-mod-manager.md)
+- [Curated registry schema](mod-manager/registry-schema.md)
 
 ---
 

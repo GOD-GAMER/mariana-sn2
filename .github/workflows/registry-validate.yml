@@ -1,0 +1,32 @@
+name: Validate Curated Registry
+
+on:
+  push:
+    paths:
+      - "registry/**"
+      - "app/shared/registry-schema.ts"
+      - "app/shared/validate-registry.ts"
+      - ".github/workflows/registry-validate.yml"
+  pull_request:
+    paths:
+      - "registry/**"
+      - "app/shared/registry-schema.ts"
+
+jobs:
+  validate:
+    name: Schema check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20.x"
+          cache: "npm"
+          cache-dependency-path: app/package-lock.json
+      - name: Install dependencies (zod + tsx only)
+        run: npm ci --omit=optional
+      - name: Validate registry
+        run: npm run validate-registry

@@ -18,11 +18,31 @@ Total file count: **2** (`main.lua` + one line in `mods.txt`).
 
 ## 1. Create the mod folder
 
+The fastest way is to use the scaffolding CLI bundled with the
+[Mariana Mod Manager](../mod-manager/index.md):
+
+```bash
+mariana new-mod HelloMariana --template basic --author "Your Name"
+```
+
+This drops a fully working mod into your `ue4ss/Mods/` folder, adds it to
+`mods.txt`, and prints the path. You can stop here and skip to step 4 to
+verify it loads.
+
+<details>
+<summary>Without the CLI</summary>
+
+If you'd rather build it by hand, create:
+
 ```
 <game>\Binaries\Win64\ue4ss\Mods\HelloMariana\
 └─ Scripts\
    └─ main.lua          ← we'll write this in step 2
 ```
+
+and continue with the manual `main.lua` below.
+
+</details>
 
 ## 2. Write `main.lua`
 

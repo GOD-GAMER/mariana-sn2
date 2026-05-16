@@ -1,0 +1,42 @@
+{
+  "$schema": "./mods-registry.schema.json",
+  "version": 1,
+  "updated": "2026-05-16",
+  "channels": {
+    "stable": "Curated mods reviewed by the Mariana team.",
+    "beta": "Recent additions awaiting community feedback."
+  },
+  "categories": [
+    { "id": "qol",       "label": "Quality of Life" },
+    { "id": "gameplay",  "label": "Gameplay" },
+    { "id": "creatures", "label": "Creatures & Biomes" },
+    { "id": "ui",        "label": "UI" },
+    { "id": "developer", "label": "Developer Tools" }
+  ],
+  "mods": [
+    {
+      "id": "stackall",
+      "name": "StackAll",
+      "author": "MarianaTeam",
+      "category": "qol",
+      "channel": "stable",
+      "tags": ["inventory", "stacking", "quality-of-life"],
+      "description": "Bumps every container's slot count so storage feels generous. Fully reversible at runtime.",
+      "thunderstore": {
+        "namespace": "MarianaTeam",
+        "package": "StackAll",
+        "url": "https://thunderstore.io/c/subnautica2/p/MarianaTeam/StackAll/"
+      },
+      "icon_url": null,
+      "version_pinned": null,
+      "mariana_min_version": "1.1.0",
+      "sn2_min_build": 113109,
+      "dependencies": [
+        "MarianaTeam-Mariana-1.1.0",
+        "bbepis-BepInExPack-5.4.2100"
+      ],
+      "recommended": true,
+      "added": "2026-05-16"
+    }
+  ]
+}

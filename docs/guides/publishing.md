@@ -147,3 +147,18 @@ jobs:
       reasonable verbosity setting).
 - [ ] Confirmed in the UE4SS log that your mod loads and registers
       cleanly.
+
+---
+
+## Submit to the Mariana curated registry
+
+If your mod is on Thunderstore, you can also submit it to the
+[curated registry](../mod-manager/registry-schema.md) — the **Discover** page
+in the Mariana Mod Manager that ships hand-picked mods. PRs that pass the
+[submission checklist](../mod-manager/registry-schema.md#submission-checklist)
+get merged within a few days.
+
+The PR adds an entry to
+[`registry/mods-registry.json`](../../registry/mods-registry.json); the
+desktop app fetches the file on the next launch and shows your mod
+without needing an app update.

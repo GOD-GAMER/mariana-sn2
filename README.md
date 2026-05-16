@@ -28,6 +28,9 @@ Unreal Engine 5 runtime. It bundles:
 - **A working sample mod** ([examples/StackAll](examples/StackAll/)) — proves
   the API end-to-end by raising every locker / inventory's slot capacity in
   the live game.
+- **A one-click mod manager** ([app/](app/)) — Electron + React desktop app
+  for browsing, installing, and managing mods, plus a `mariana new-mod`
+  scaffolding CLI. See [docs/mod-manager/](docs/mod-manager/index.md).
 
 ---
 
@@ -45,6 +48,8 @@ Unreal Engine 5 runtime. It bundles:
 | **Debugging mods with UE4SS** | [docs/guides/debugging.md](docs/guides/debugging.md) |
 | **Cross-mod communication** | [docs/guides/cross-mod.md](docs/guides/cross-mod.md) |
 | **Publishing to Thunderstore / Nexus** | [docs/guides/publishing.md](docs/guides/publishing.md) |
+| **Mariana Mod Manager (desktop app)** | [docs/mod-manager/](docs/mod-manager/index.md) |
+| **`mariana new-mod` CLI** | [docs/guides/scaffolding-cli.md](docs/guides/scaffolding-cli.md) |
 | **Live SN2 class catalogue** | [docs/reference/sn2-classes.md](docs/reference/sn2-classes.md) |
 | **Troubleshooting** | [docs/reference/troubleshooting.md](docs/reference/troubleshooting.md) |
 | **FAQ** | [docs/reference/faq.md](docs/reference/faq.md) |

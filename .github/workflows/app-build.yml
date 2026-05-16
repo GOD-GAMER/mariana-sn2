@@ -1,0 +1,67 @@
+name: App Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "registry/**"
+      - ".github/workflows/app-build.yml"
+  pull_request:
+    paths:
+      - "app/**"
+      - "registry/**"
+  workflow_dispatch:
+  release:
+    types: [created]
+
+jobs:
+  build:
+    name: Build Windows installer
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20.x"
+          cache: "npm"
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Validate curated registry
+        run: npm run validate-registry
+
+      - name: Build app
+        run: npm run build
+
+      - name: Package (no publish)
+        if: github.event_name != 'release'
+        run: npx electron-builder --win --publish never
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Package & publish (on release)
+        if: github.event_name == 'release'
+        run: npx electron-builder --win --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload artifacts
+        if: github.event_name != 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mariana-mod-manager-windows
+          path: app/release/*
+          retention-days: 14

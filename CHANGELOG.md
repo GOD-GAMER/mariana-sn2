@@ -6,6 +6,23 @@ and this project adheres to [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+### Added — Mariana Mod Manager
+- `api/modmanager.lua` — in-game mod manager subsystem with console commands
+  (`mariana_mods_list`, `mariana_mods_enable`, …) and an Options panel that
+  lists every installed mod with a "next-launch" toggle.
+- `MarianaCPP/src/ModScanner.{cpp,h}` — native helper exposing
+  `MarianaCPP_ListMods()` so Lua can enumerate `Mods/` without UE4SS dir APIs.
+- `app/` — Electron + React desktop mod manager. Auto-detects SN2 via Steam,
+  one-click installs from Thunderstore, shows updates, manages enable state,
+  and scaffolds new mods.
+- `app/cli/` — `mariana` CLI (`new-mod`, `doctor`) with three templates
+  (`basic`, `item`, `options-panel`).
+- `registry/mods-registry.json` — curated list of recommended mods rendered
+  on the app's Discover page, validated by a Zod schema in CI.
+- `docs/mod-manager/*` — install, browse, in-game, and registry-schema docs.
+- `.github/workflows/{app-build,registry-validate}.yml` — CI for the app and
+  curated registry.
+
 ## [1.1.0] — 2026-05-15
 
 ### Added
